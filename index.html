@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fashion Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navbar -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between p-4">
+            <h1 class="text-2xl font-bold tracking-wide">Fashio<span class="text-pink-500">nista</span></h1>
+            <nav class="hidden md:flex space-x-6 font-medium">
+                <a href="#Home" class="hover:text-pink-500">Home</a>
+                <a href="#collection" class="hover:text-pink-500">Collection</a>
+                <a href="#about" class="hover:text-pink-500">About</a>
+                <a href="#contact" class="hover:text-pink-500">Contact</a>
+            </nav>
+            <!-- Right Side (Cart + Mobile Menu) -->
+            <div class="flex items-center space-x-4">
+                <!-- Cart Button -->
+                <button class="relative">
+        <!-- Cart Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg"
+          class="h-7 w-7 text-gray-700 hover:text-pink-500 transition"
+          fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8h12.2M7 13h10m-6 8a2 2 0 100-4 2 2 0 000 4zm6 
+               0a2 2 0 100-4 2 2 0 000 4z"/>
+        </svg>
+
+        <!-- Badge -->
+        <span
+          class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+          2
+        </span>
+      </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden bg-pink-500 text-white px-3 py-1 rounded-lg">Menu</button>
+            </div>
+    </header>
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 w-80 h-full bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-[60]">
+
+        <!-- Cart Header -->
+        <div class="flex justify-between items-center p-4 border-b">
+            <h2 class="text-xl font-bold">Your Cart</h2>
+            <button id="close-cart" class="text-gray-500 hover:text-pink-500 text-2xl">&times;</button>
+        </div>
+
+        <!-- Cart Items -->
+        <div class="p-4 space-y-4 overflow-y-auto h-[calc(100%-8rem)]">
+            <div class="flex items-center space-x-4">
+                <img src="https://images.unsplash.com/photo-1544441893-675973e3198a?auto=format&fit=crop&w=200&q=80" class="w-16 h-16 object-cover rounded-lg" />
+                <div class="flex-1">
+                    <p class="font-semibold">Elegant Dress</p>
+                    <p class="text-sm text-gray-500">$120</p>
+                </div>
+                <button class="text-red-500 hover:text-red-700">&times;</button>
+            </div>
+            <!-- More items can go here -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-4 border-t">
+            <button class="w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 hidden z-50"></div>
+
+
+    <!-- Hero Section -->
+    <section class="relative bg-cover bg-center h-screen flex items-center justify-center" style="background-image: url(background.jpg);">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative z-10 text-center text-white max-w-2xl px-6">
+            <h2 class="text-4xl md:text-6xl font-bold leading-tight">Discover Your Style</h2>
+            <p class="mt-4 text-lg md:text-xl">Step into the world of fashion with our latest collection.</p>
+            <a href="#collection" class="mt-6 inline-block bg-pink-500 px-6 py-3 text-lg rounded-lg shadow-lg hover:bg-pink-600 transition">Shop
+        Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section id="collection" class="py-16 max-w-7xl mx-auto px-6">
+        <h3 class="text-3xl font-bold text-center mb-12">Featured Collection</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition">
+                <img src="elgent dress.jpg" alt="Outfit" class="w-full h-72 object-cover">
+                <div class="p-4">
+                    <h4 class="text-xl font-semibold">Elegant Dress</h4>
+                    <p class="text-gray-600 mt-2">$120</p>
+                    <button class="mt-4 bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600">Buy Now</button>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition">
+                <img src="casual.jpg" alt="Outfit" class="w-full h-72 object-cover">
+                <div class="p-4">
+                    <h4 class="text-xl font-semibold">Casual Outfit</h4>
+                    <p class="text-gray-600 mt-2">$85</p>
+                    <button class="mt-4 bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600">Buy Now</button>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition">
+                <img src="street style.jpg" alt="Outfit" class="w-full h-72 object-cover">
+                <div class="p-4">
+                    <h4 class="text-xl font-semibold">Street Style</h4>
+                    <p class="text-gray-600 mt-2">$99</p>
+                    <button class="mt-4 bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-gray-100 py-16">
+        <div class="max-w-6xl mx-auto px-6 md:flex md:items-center md:gap-10">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4f?auto=format&fit=crop&w=900&q=80" alt="Fashion" class="rounded-2xl shadow-lg w-full md:w-1/2">
+            <div class="mt-6 md:mt-0 md:w-1/2">
+                <h3 class="text-3xl font-bold">About Us</h3>
+                <p class="mt-4 text-gray-700 leading-relaxed">At Fashionista, we believe style is a way of life. Our mission is to provide premium fashion that blends elegance with comfort. Whether you’re stepping into a meeting or a party, we’ve got you covered with the latest trends.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 max-w-7xl mx-auto px-6 text-center">
+        <h3 class="text-3xl font-bold mb-6">Stay in Touch</h3>
+        <p class="text-gray-600 mb-6">Subscribe to our newsletter for updates on new arrivals and offers.</p>
+        <form class="flex flex-col sm:flex-row justify-center items-center gap-4">
+            <input type="email" placeholder="Enter your email" class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-500 w-full sm:w-80" />
+            <button class="bg-pink-500 text-white px-6 py-2 rounded-lg hover:bg-pink-600">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-6 mt-10">
+        <div class="max-w-7xl mx-auto text-center">
+            <p>&copy; 2025 Fashionista. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+<!-- JS -->
+<script>
+    const cartBtn = document.getElementById('cart-btn');
+    const cartSidebar = document.getElementById('cart-sidebar');
+    const closeCart = document.getElementById('close-cart');
+    const overlay = document.getElementById('cart-overlay');
+
+    // Open Cart
+    cartBtn.addEventListener('click', () => {
+        cartSidebar.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+    });
+
+    // Close Cart
+    closeCart.addEventListener('click', () => {
+        cartSidebar.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+    });
+
+    // Close when clicking overlay
+    overlay.addEventListener('click', () => {
+        cartSidebar.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+    });
+</script>
+
+</html>
